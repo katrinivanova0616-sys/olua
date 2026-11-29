@@ -25,6 +25,27 @@ if os.path.exists(FORCED):
             pub = sorted((x for x in items if x.get("s") == "published" and x.get("t")), key=lambda x: x["t"])
             days = [_dt.datetime.fromisoformat(x["t"].replace("Z", "+00:00")).astimezone(msk).strftime("%Y-%m-%d") for x in pub][:10]
             r["posts"] = days + [""] * (10 - len(days))
+# Reels beyond the 30 slots of the Netlify tracker (r31+): their copies live in
+# meta.unmatched on Netlify; here they get their own rows.
+EXTRA = "scripts/extra_reels.json"
+if os.path.exists(EXTRA):
+    import datetime as _dt
+    msk = _dt.timezone(_dt.timedelta(hours=3))
+    extra = json.load(open(EXTRA, encoding="utf-8"))
+    meta = state.setdefault("meta", {})
+    un = meta.get("unmatched") or []
+    for rid, cfg in extra.items():
+        want = set(cfg.get("ids", []))
+        items = [x for x in un if x.get("id") in want]
+        un = [x for x in un if x.get("id") not in want]
+        pub = sorted((x for x in items if x.get("s") == "published" and x.get("t")), key=lambda x: x["t"])
+        days = [_dt.datetime.fromisoformat(x["t"].replace("Z", "+00:00")).astimezone(msk).strftime("%Y-%m-%d") for x in pub][:10]
+        state.setdefault("reels", {})[rid] = {
+            "n": cfg.get("n"), "title": cfg.get("title", ""), "dur": cfg.get("dur"),
+            "ready": bool(cfg.get("ready") or items), "auto": True, "items": items,
+            "posts": days + [""] * (10 - len(days)),
+        }
+    meta["unmatched"] = un
 with open("state.json", "w", encoding="utf-8") as f:
     json.dump(state, f, ensure_ascii=False)
 
@@ -52,6 +73,9 @@ subs = [
     ("const TH=id=>'/api/thumb/'+encodeURIComponent(id);", "const TH=id=>'thumbs/'+encodeURIComponent(id)+'.jpg';", False),
     ("canWrite=true; loaded=true;", "canWrite=false; loaded=true;", True),
     ("</style>\n</head>", "</style>\n<link rel=\"stylesheet\" href=\"glass-apple.css\">\n<link rel=\"stylesheet\" href=\"extras.css\">\n<script src=\"extras.js\" defer></script>\n</head>", True),
+    ("const TOTAL=30, PER=10, GOAL=300,", "const TOTAL=60, PER=10, GOAL=600,", True),
+    ("<small>/300</small>", "<small>/600</small>", False),
+    ("<small>/30</small>", "<small>/60</small>", False),
     ('content="#F4EEF8"', 'content="#E8EDF5"', False),
     ('content="#07060D"', 'content="#05070D"', False),
     ("body.appendChild(row); box.appendChild(body);", "body.appendChild(row);} box.appendChild(body);", False),
