@@ -321,7 +321,7 @@ button.th:active .pl{transform:scale(.88)}
 
   <main id="viewList" class="section">
     <section class="card rings" aria-label="Итог">
-      <div class="total" role="button" tabindex="0" data-ls="all"><div class="tk">Всего постов ›</div><div class="tv num"><span id="sAll">—</span><small>/300</small></div><div class="ts" id="sAllSub"></div></div>
+      <div class="total" role="button" tabindex="0" data-ls="all"><div class="tk">Всего постов ›</div><div class="tv num"><span id="sAll">—</span><small>/600</small></div><div class="ts" id="sAllSub"></div></div>
       <svg viewBox="0 0 150 150" aria-hidden="true">
         <circle cx="75" cy="75" r="64" stroke="var(--green-soft)" stroke-width="14"/>
         <circle id="ringOut" cx="75" cy="75" r="64" stroke="var(--green)" stroke-width="14" stroke-dasharray="402.1" stroke-dashoffset="402.1"/>
@@ -331,9 +331,9 @@ button.th:active .pl{transform:scale(.88)}
         <circle id="ringReady" cx="75" cy="75" r="30" stroke="var(--accent)" stroke-width="14" stroke-dasharray="188.5" stroke-dashoffset="188.5"/>
       </svg>
       <div class="legend">
-        <div class="lg g" role="button" tabindex="0" data-ls="pub"><div class="k">Выложено ›</div><div class="v num"><span id="sOut">—</span><small>/300</small></div></div>
+        <div class="lg g" role="button" tabindex="0" data-ls="pub"><div class="k">Выложено ›</div><div class="v num"><span id="sOut">—</span><small>/600</small></div></div>
         <div class="lg o" role="button" tabindex="0" data-ls="plan"><div class="k">Запланировано ›</div><div class="v num" id="sPlan">—</div></div>
-        <div class="lg p"><div class="k">Смонтировано</div><div class="v num"><span id="sReady">—</span><small>/30</small></div></div>
+        <div class="lg p"><div class="k">Смонтировано</div><div class="v num"><span id="sReady">—</span><small>/60</small></div></div>
       </div>
       <div class="pace" id="pace"></div>
     </section>
@@ -407,7 +407,7 @@ button.th:active .pl{transform:scale(.88)}
 
 <script>
 (function(){
-  const TOTAL=30, PER=10, GOAL=300, DEADLINE=new Date(2026,11,7);
+  const TOTAL=60, PER=10, GOAL=600, DEADLINE=new Date(2026,11,7);
   const $=id=>document.getElementById(id);
   const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const CHEV='<svg class="chev" width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
